@@ -18,7 +18,7 @@
 
 #include "br2_bt_patrolling/GetWaypoint.hpp"
 
-#include "behaviortree_cpp_v3/behavior_tree.h"
+#include "behaviortree_cpp/behavior_tree.h"
 
 #include "geometry_msgs/msg/pose_stamped.hpp"
 
@@ -34,31 +34,28 @@ GetWaypoint::GetWaypoint(
   const BT::NodeConfiguration & conf)
 : BT::ActionNodeBase(xml_tag_name, conf)
 {
-  rclcpp::Node::SharedPtr node;
-  config().blackboard->get("node", node);
-
   geometry_msgs::msg::PoseStamped wp;
   wp.header.frame_id = "map";
   wp.pose.orientation.w = 1.0;
 
   // recharge wp
-  wp.pose.position.x = 3.67;
-  wp.pose.position.y = -0.24;
+  wp.pose.position.x = -1.0;
+  wp.pose.position.y = 4.14;
   recharge_point_ = wp;
 
   // wp1
-  wp.pose.position.x = 1.07;
-  wp.pose.position.y = -12.38;
+  wp.pose.position.x = 6.7;
+  wp.pose.position.y = -2.54;
   waypoints_.push_back(wp);
 
   // wp2
-  wp.pose.position.x = -5.32;
-  wp.pose.position.y = -8.85;
+  wp.pose.position.x = 0.45;
+  wp.pose.position.y = -3.9;
   waypoints_.push_back(wp);
 
   // wp3
-  wp.pose.position.x = -0.56;
-  wp.pose.position.y = 0.24;
+  wp.pose.position.x = -6.01;
+  wp.pose.position.y = -0.3;
   waypoints_.push_back(wp);
 }
 
@@ -85,7 +82,7 @@ GetWaypoint::tick()
 
 }  // namespace br2_bt_patrolling
 
-#include "behaviortree_cpp_v3/bt_factory.h"
+#include "behaviortree_cpp/bt_factory.h"
 BT_REGISTER_NODES(factory)
 {
   factory.registerNodeType<br2_bt_patrolling::GetWaypoint>("GetWaypoint");
